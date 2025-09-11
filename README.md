@@ -46,7 +46,7 @@ A powerful Chrome extension that provides advanced search capabilities for web p
 3. Confirm the installation
 
 ### Direct Installation (CRX File)
-1. **Download** the `DeepSearch.crx` file from this repository
+1. **Download** the `[DeepSearch.crx](https://github.com/daverage/DeepSearch/blob/main/DeepSearch.crx)` file from this repository
 2. **Open Chrome** and navigate to `chrome://extensions/`
 3. **Enable Developer Mode** by toggling the switch in the top right corner
 4. **Drag and drop** the `DeepSearch.crx` file onto the extensions page
