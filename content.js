@@ -276,7 +276,7 @@ window.deepSearchToolCode = `
       <header>
         <div>
           <span>🔍 Data Layer + Storage Search</span>
-          <div style="font-size: 10px; opacity: 0.8; margin-top: 2px;">© Andrzej Marczewski 2025 | <a href="https://gamified.uk" target="_blank" style="color: #ccc; text-decoration: none;">gamified.uk</a></div>
+          <div style="font-size: 10px; opacity: 0.8; margin-top: 2px;">© Andrzej Marczewski 2025 | <a href="https://marczewski.me.uk/deepsearch" target="_blank" style="color: #ccc; text-decoration: none;">marczewski.me.uk/deepsearch</a></div>
         </div>
         <span id="close" role="button" tabindex="0">✖</span>
       </header>

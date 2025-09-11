@@ -194,9 +194,9 @@ If you need help using the extension:
 
 ## 📄 Copyright
 
-Copyright © Andrzej Marczewski 2025. All rights reserved.
+Copyright © [Andrzej Marczewski](https://marczewski.me.uk/deepsearch) 2025. All rights reserved.
 
-For more tools and resources, visit [gamified.uk](https://gamified.uk)
+For more tools and resources, visit [marczewski.me.uk/deepsearch](https://marczewski.me.uk/deepsearch).
 
 ---
 
