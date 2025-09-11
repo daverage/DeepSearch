@@ -274,7 +274,10 @@ window.deepSearchToolCode = `
   wrapper.innerHTML = \`
     <div id="searchUI">
       <header>
-        <span>🔍 Data Layer + Storage Search</span>
+        <div>
+          <span>🔍 Data Layer + Storage Search</span>
+          <div style="font-size: 10px; opacity: 0.8; margin-top: 2px;">© Andrzej Marczewski 2025 | <a href="https://gamified.uk" target="_blank" style="color: #ccc; text-decoration: none;">gamified.uk</a></div>
+        </div>
         <span id="close" role="button" tabindex="0">✖</span>
       </header>
       <div class="tabs">

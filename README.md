@@ -184,6 +184,12 @@ If you need help using the extension:
 - Inspired by the need for better data layer debugging tools
 - Built with ❤️ for the web development community
 
+## 📄 Copyright
+
+Copyright © Andrzej Marczewski 2025. All rights reserved.
+
+For more tools and resources, visit [gamified.uk](https://gamified.uk)
+
 ---
 
 **Made with ❤️ for web developers, by web developers**
