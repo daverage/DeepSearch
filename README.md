@@ -33,6 +33,14 @@ A powerful Chrome extension that provides advanced search capabilities for web p
   - 💻 Copy ready-to-use JavaScript access code
 - **Real-time Results**: Instant search as you type
 
+### 🌐 DOM Search
+- **Text Search**: Search for specific text within DOM elements
+- **Highlight Matches**: Visually highlight matching elements on the page
+- **Unique Selectors**: Generate unique CSS selectors for matched elements
+- **Result Navigation**: Easily navigate to and inspect matching elements
+- **Export Options**: Export search results in JSON and CSV formats
+- **Advanced Filtering**: Case-sensitive search with element type filtering
+
 ### 🎨 User Experience
 - **Modern UI**: Clean, responsive interface with tabbed layout
 - **Shadow DOM Isolation**: No conflicts with existing page styles
