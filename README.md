@@ -20,6 +20,8 @@ A powerful Chrome extension that provides advanced search capabilities for web p
   - 💻 Copy JavaScript code snippets
 - **Object Exploration**: Drill down into nested objects
 - **Performance Optimized**: Results limited and batch processed for smooth performance
+- **Row Highlighting**: Highlights the selected result row in yellow for better visibility
+- **Element Inspection**: Opens the matched element in Chrome DevTools Elements panel for inspection
 
 ### 💾 Storage Search
 - **Multi-Storage Support**: Search through Cookies, localStorage, and sessionStorage
@@ -34,6 +36,8 @@ A powerful Chrome extension that provides advanced search capabilities for web p
 ### 🎨 User Experience
 - **Modern UI**: Clean, responsive interface with tabbed layout
 - **Shadow DOM Isolation**: No conflicts with existing page styles
+- **Draggable Window**: Fully draggable popup with smooth mouse-based dragging and automatic bounds checking to keep it visible
+- **Window Controls**: Minimize, maximize, and restore functionality with automatic centering on maximize
 - **Keyboard Shortcuts**: Full keyboard navigation support
 - **Export Options**: JSON and CSV export capabilities
 - **Progress Indicators**: Real-time search status and progress
@@ -44,6 +48,14 @@ A powerful Chrome extension that provides advanced search capabilities for web p
 1. Visit the [Chrome Web Store page](https://chrome.google.com/webstore) *(coming soon)*
 2. Click "Add to Chrome"
 3. Confirm the installation
+
+### Direct Installation (CRX File)
+1. **Download** the `DeepSearch.crx` file from this repository
+2. **Open Chrome** and navigate to `chrome://extensions/`
+3. **Enable Developer Mode** by toggling the switch in the top right corner
+4. **Drag and drop** the `DeepSearch.crx` file onto the extensions page
+5. **Click "Add extension"** when prompted
+6. The extension icon should appear in your Chrome toolbar
 
 ### Manual Installation (Developer Mode)
 1. **Download** or clone this repository:
@@ -92,7 +104,6 @@ deep-search-extension/
 ├── manifest.json          # Extension configuration (Manifest V3)
 ├── popup.html            # Extension popup interface
 ├── popup.js              # Main functionality and UI logic
-├── content.js            # Content script for page injection
 ├── icons/
 │   ├── icon16.png        # 16x16 icon
 │   ├── icon48.png        # 48x48 icon
@@ -195,3 +206,5 @@ For more tools and resources, visit [marczewski.me.uk/deepsearch](https://marcze
 **Made with ❤️ for web developers, by web developers**
 
 *Star ⭐ this repository if you find it helpful!*
+<a href="https://www.flaticon.com/free-icons/save-file" title="save file icons">Save file icons created by karthiks_18 - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/plus" title="plus icons">Plus icons created by Mayor Icons - Flaticon</a>
