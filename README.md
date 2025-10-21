@@ -188,31 +188,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🐛 Bug Reports & Feature Requests
 
-Please use the [GitHub Issues](https://github.com/yourusername/deep-search-extension/issues) page to report bugs or request new features.
-
-## 📞 Support
-
-If you need help using the extension:
-1. Check this README for usage instructions
-2. Look through existing [GitHub Issues](https://github.com/yourusername/deep-search-extension/issues)
-3. Create a new issue with detailed information
-
-## 🙏 Acknowledgments
-
-- Thanks to the Chrome Extensions team for excellent documentation
-- Inspired by the need for better data layer debugging tools
-- Built with ❤️ for the web development community
-
-## 📄 Copyright
-
-Copyright © [Andrzej Marczewski](https://marczewski.me.uk/deepsearch) 2025. All rights reserved.
-
-For more tools and resources, visit [marczewski.me.uk/deepsearch](https://marczewski.me.uk/deepsearch).
-
----
-
-**Made with ❤️ for web developers, by web developers**
-
-*Star ⭐ this repository if you find it helpful!*
-<a href="https://www.flaticon.com/free-icons/save-file" title="save file icons">Save file icons created by karthiks_18 - Flaticon</a>
-<a href="https://www.flaticon.com/free-icons/plus" title="plus icons">Plus icons created by Mayor Icons - Flaticon</a>
+Please use the [GitHub Issues](https://github.com/yourusername/deep-search-extension/issues) page to report bugs or request ne
