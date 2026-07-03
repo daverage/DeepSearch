@@ -2,190 +2,146 @@
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Available-brightgreen)](https://chrome.google.com/webstore)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)](https://developer.chrome.com/docs/extensions/mv3/)
+[![Version](https://img.shields.io/badge/Version-1.1.0-orange)](https://github.com/andrzejmarczewski/DeepSearch)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A powerful Chrome extension that provides advanced search capabilities for web page data layers and browser storage. Perfect for web developers, digital marketers, and QA engineers who need to inspect and debug tracking implementations.
+A powerful Chrome extension for inspecting JavaScript data layers, browser storage, and DOM elements on any web page. Built for web developers, digital marketers, and QA engineers who need to debug tracking implementations.
 
 ## ✨ Features
 
 ### 🎯 Data Layer Search
-- **Deep Object Traversal**: Search through JavaScript objects in the global scope (window object)
-- **Configurable Depth**: Choose from 2, 5, 10, or 20 levels of object nesting
-- **Flexible Search Modes**: Keys only, Values only, or Both
-- **Match Types**: Partial or Full match support
-- **Smart Filtering**: Enhanced blacklist filters out browser noise and focuses on relevant data
-- **Copy Functionality**: 
-  - 📋 Copy object paths
-  - 📄 Copy values
-  - 💻 Copy JavaScript code snippets
-- **Object Exploration**: Drill down into nested objects
-- **Performance Optimized**: Results limited and batch processed for smooth performance
-- **Row Highlighting**: Highlights the selected result row in yellow for better visibility
-- **Element Inspection**: Opens the matched element in Chrome DevTools Elements panel for inspection
+
+Search the entire `window` object for keys, values, or both.
+
+- **Deep traversal** — BFS with configurable depth (2, 5, 10 ✦default, 20 levels)
+- **Relevance sorting** — results ranked by match quality (exact key > partial key > value match) and path depth, so the most useful results appear first
+- **Search history** — last 5 searches per tab shown as chips; click any to re-run
+- **Filter within results** — filter bar appears after search to narrow down large result sets
+- **Object exploration** — click `object ▷` or 🔍 to drill into any nested object
+- **Copy actions** — 📋 path · 📄 value · 💻 ready-to-use JS snippet
+- **Export** — JSON or CSV download of full result set
+- **Stop** — cancel a long-running search mid-flight
 
 ### 💾 Storage Search
-- **Multi-Storage Support**: Search through Cookies, localStorage, and sessionStorage
-- **Flexible Search**: Keys only, Values only, or Both
-- **Match Types**: Partial or Full match
-- **Copy Functionality**:
-  - 🔑 Copy storage keys
-  - 📄 Copy storage values
-  - 💻 Copy ready-to-use JavaScript access code
-- **Real-time Results**: Instant search as you type
+
+Search cookies, `localStorage`, and `sessionStorage` in one place.
+
+- **Decode values** — 🔓 icon decodes JSON or Base64-encoded values inline
+- **Cookie metadata** — 🍪 icon shows expiry, domain, path, HttpOnly, Secure, and SameSite flags
+- **Copy actions** — 🔑 key · 📄 value · 💻 access snippet (`document.cookie`, `localStorage.getItem`, etc.)
+- **Search history** — same chip system as Data Layer
 
 ### 🌐 DOM Search
-- **Text Search**: Search for specific text within DOM elements
-- **Highlight Matches**: Visually highlight matching elements on the page
-- **Unique Selectors**: Generate unique CSS selectors for matched elements
-- **Result Navigation**: Easily navigate to and inspect matching elements
-- **Export Options**: Export search results in JSON and CSV formats
-- **Advanced Filtering**: Case-sensitive search with element type filtering
+
+Find elements by tag name, text content, or both — including inside Shadow DOM and iframes.
+
+- **Match modes** — Partial, Full, or Word-boundary match
+- **Highlight** — 🔦 scrolls to the element and flashes a red outline on the page; minimises the panel automatically
+- **Text highlight** — matching text inside the element is briefly highlighted in red
+- **Unique selectors** — generates a CSS selector for each matched element
+- **Filter within results** — same inline filter bar as Data Layer
+- **Export** — JSON or CSV
+- **Search history** — chip system
+
+### 📡 Monitor
+
+Capture `dataLayer.push()` events in real time.
+
+- **Snapshot on start** — existing events already in `dataLayer` are shown immediately (dimmed) so you see what happened before you opened the extension
+- **Live capture** — new pushes appear as they happen, with timestamp and event type highlighted
+- **Watches for late creation** — if `dataLayer` is defined after Start is clicked, monitoring begins automatically
+- **Badge counter** — red badge on the Monitor tab shows new event count while you're on another tab
+- **Clear** — wipe the log without stopping monitoring
 
 ### 🎨 User Experience
-- **Modern UI**: Clean, responsive interface with tabbed layout
-- **Shadow DOM Isolation**: No conflicts with existing page styles
-- **Draggable Window**: Fully draggable popup with smooth mouse-based dragging and automatic bounds checking to keep it visible
-- **Window Controls**: Minimize, maximize, and restore functionality with automatic centering on maximize
-- **Keyboard Shortcuts**: Full keyboard navigation support
-- **Export Options**: JSON and CSV export capabilities
-- **Progress Indicators**: Real-time search status and progress
+
+- **Shadow DOM isolation** — no style conflicts with the host page
+- **Draggable window** — drag by the header; bounds-checked to stay on screen
+- **Minimise / Maximise / Restore** — `▾` collapses to a strip · `⊞` goes fullscreen · restore buttons are distinct characters (`▴` and `⊟`)
+- **Persistent search history** — history is saved across page navigations and browser restarts via `chrome.storage.local`
 
 ## 🚀 Installation
 
-### From Chrome Web Store (Recommended)
+### From Chrome Web Store
 1. Visit the [Chrome Web Store page](https://chrome.google.com/webstore) *(coming soon)*
-2. Click "Add to Chrome"
-3. Confirm the installation
+2. Click **Add to Chrome**
 
-### Direct Installation (CRX File)
-1. **Download** the `DeepSearch.crx` file from this repository
-2. **Open Chrome** and navigate to `chrome://extensions/`
-3. **Enable Developer Mode** by toggling the switch in the top right corner
-4. **Drag and drop** the `DeepSearch.crx` file onto the extensions page
-5. **Click "Add extension"** when prompted
-6. The extension icon should appear in your Chrome toolbar
+### Manual (Developer Mode)
+1. Clone or download this repository
+2. Open Chrome → `chrome://extensions/`
+3. Enable **Developer Mode**
+4. Click **Load unpacked** and select this folder
 
-### Manual Installation (Developer Mode)
-1. **Download** or clone this repository:
-   ```bash
-   git clone https://github.com/yourusername/deep-search-extension.git
-   ```
-2. **Open Chrome** and navigate to `chrome://extensions/`
-3. **Enable Developer Mode** by toggling the switch in the top right corner
-4. **Click "Load unpacked"** and select the extension folder
-5. The extension icon should appear in your Chrome toolbar
+After any change to `popup.js` or `manifest.json`, click the reload icon on the extension card.
 
 ## 📖 Usage
 
-### Getting Started
-1. **Click the extension icon** 🔍 in your Chrome toolbar
-2. The search interface will automatically inject into the current webpage
-3. Choose between **Data Layer** or **Storage** search tabs
-
 ### Data Layer Search
-1. **Enter search term** (e.g., "event", "ecommerce", "user_id")
-2. **Configure search options**:
-   - **Mode**: Keys, Values, or Both
-   - **Match**: Partial or Full
-   - **Depth**: 2-20 levels (default: 5)
-3. **Click Search** to explore the data layer
-4. **Use action buttons**:
-   - 📋 Copy full object path
-   - 📄 Copy object value
-   - 💻 Copy JavaScript code
-   - 🔍 Explore nested objects
+1. Enter a search term (e.g. `userId`, `ecommerce`, `event`)
+2. Choose **Mode** (Keys / Values / Both), **Match** (Partial / Full), and **Depth**
+3. Click **Search** — results stream in ranked by relevance
+4. Use the **Filter** bar to narrow down; click `object ▷` to explore nested objects
 
 ### Storage Search
-1. **Enter search term** to find in storage
-2. **Select search mode** and match type
-3. **View results** from cookies, localStorage, and sessionStorage
-4. **Copy what you need**:
-   - 🔑 Copy storage key
-   - 📄 Copy storage value
-   - 💻 Copy access code (e.g., `localStorage.getItem("key")`)
+1. Enter a search term
+2. Results show cookies, localStorage, and sessionStorage together
+3. Click 🔓 to decode a value · click 🍪 on a cookie row to see its full metadata
+
+### DOM Search
+1. Enter a search term
+2. Choose tag / text / both and match mode
+3. Click 🔦 on any result to scroll to and flash the element on the page
+
+### Monitor
+1. Switch to the **Monitor** tab
+2. Click **▶ Start Monitoring** — existing `dataLayer` events appear immediately as a snapshot
+3. Interact with the page; new events appear in real time
+4. Click **■ Stop** when done · **Clear** to wipe the log
 
 ## 🛠️ Technical Details
 
 ### File Structure
 ```
-deep-search-extension/
-├── manifest.json          # Extension configuration (Manifest V3)
-├── popup.html            # Extension popup interface
-├── popup.js              # Main functionality and UI logic
-├── icons/
-│   ├── icon16.png        # 16x16 icon
-│   ├── icon48.png        # 48x48 icon
-│   └── icon128.png       # 128x128 icon
-└── README.md             # This file
+DeepSearch/
+├── manifest.json        # Extension config (Manifest V3, v1.1.0)
+├── popup.html           # Minimal launcher popup
+├── popup.js             # All UI logic (injected into MAIN world via executeScript)
+├── background.js        # Service worker — persists search history to chrome.storage.local
+├── history-bridge.js    # Isolated-world content script — bridges MAIN world → service worker
+├── icons/               # Extension and UI icons
+└── README.md
 ```
 
-### Key Technologies
-- **Manifest V3**: Latest Chrome extension standard
-- **Shadow DOM**: Isolated UI components
-- **Modern JavaScript**: ES6+ features with error handling
-- **Responsive CSS**: Mobile-friendly design
-- **Performance Optimization**: Batch processing and memory management
+### Architecture
+
+The extension has an unusual dual-role design to work within Manifest V3 constraints:
+
+- **`popup.html` + `popup.js`** — `popup.html` is a minimal launcher. When the toolbar icon is clicked, `popup.js` runs in the popup context, reads history and cookie metadata, then calls `chrome.scripting.executeScript` to inject `launchSearchTool` into the active tab.
+- **`popup.js` as injected script** — `launchSearchTool` runs in the page's `MAIN` world, giving it direct access to `window` (including `dataLayer`). It builds the full search UI inside a Shadow DOM host appended to `document.body`.
+- **Cross-world messaging** — MAIN world scripts cannot use Chrome APIs. The Monitor and history features dispatch `CustomEvent`s on `document`; `history-bridge.js` (an isolated-world content script) receives them and forwards to the service worker via `chrome.runtime.sendMessage`.
 
 ### Permissions
-- `activeTab`: Access current tab content
-- `storage`: Save user preferences
-- `scripting`: Inject search functionality
+- `activeTab` — access the current tab
+- `scripting` — inject the search UI
+- `storage` — persist search history
+- `cookies` — read cookie metadata (expiry, flags, domain)
 
 ## 🎯 Use Cases
 
-### For Web Developers
-- Debug Google Analytics implementations
-- Inspect data layer events and variables
-- Validate tracking code implementations
-- Troubleshoot tag management systems
+**Web Developers** — debug GA4 / GTM data layer events, inspect `dataLayer` state, validate tracking code
 
-### For Digital Marketers
-- Verify conversion tracking setup
-- Audit e-commerce tracking data
-- Check campaign parameter passing
-- Validate audience and remarketing pixels
+**Digital Marketers** — verify conversion tracking, audit e-commerce events, check campaign parameters
 
-### For QA Engineers
-- Test tracking implementations
-- Verify data layer structure
-- Validate storage mechanisms
-- Debug cross-domain tracking issues
-
-## 🔧 Development
-
-### Prerequisites
-- Chrome browser (latest version)
-- Basic understanding of Chrome extensions
-- Text editor or IDE
-
-### Local Development
-1. Clone the repository
-2. Make your changes
-3. Load the extension in developer mode
-4. Test your changes
-5. Submit a pull request
-
-### Building for Production
-1. Ensure all files are optimized
-2. Test thoroughly across different websites
-3. Update version in `manifest.json`
-4. Create a ZIP file for Chrome Web Store submission
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
-
-### Development Guidelines
-- Follow existing code style
-- Add comments for complex logic
-- Test on multiple websites
-- Ensure no console errors
-- Update documentation as needed
+**QA Engineers** — test tracking implementations, validate storage, debug cross-domain issues
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT — see [LICENSE](LICENSE) for details.
 
-## 🐛 Bug Reports & Feature Requests
+## 🐛 Bugs & Feature Requests
 
-Please use the [GitHub Issues](https://github.com/yourusername/deep-search-extension/issues) page to report bugs or request ne
+[GitHub Issues](https://github.com/andrzejmarczewski/DeepSearch/issues)
+
+---
+
+© Andrzej Marczewski 2025 · [marczewski.me.uk/deepsearch](https://marczewski.me.uk/deepsearch)
