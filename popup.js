@@ -268,6 +268,54 @@ function launchSearchTool(cookieMetadata, searchHistory) {
     headerEl.addEventListener('mousedown', onMouseDown);
     headerEl.ondragstart = () => false;
 
+    const shieldedPanelEvents = [
+      'click', 'dblclick', 'mousedown', 'mouseup', 'pointerdown', 'pointerup',
+      'keydown', 'keypress', 'keyup', 'beforeinput', 'input', 'paste', 'copy',
+      'cut', 'compositionstart', 'compositionupdate', 'compositionend', 'wheel',
+      'submit', 'change', 'focusin', 'focusout'
+    ];
+    const shieldPanelEvent = e => {
+      if (e.composedPath().includes(searchUI)) e.stopPropagation();
+    };
+    const isEditableTextInput = el => el instanceof HTMLInputElement &&
+      !el.disabled && !el.readOnly &&
+      ['email', 'password', 'search', 'tel', 'text', 'url'].includes(el.type);
+    const dispatchTextInput = (input, inputType, data = null) => {
+      input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType, data }));
+    };
+    const repairCancelledTextInput = e => {
+      if (!e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+      const input = e.target;
+      if (!isEditableTextInput(input)) return;
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+
+      if (e.key.length === 1) {
+        input.setRangeText(e.key, start, end, 'end');
+        dispatchTextInput(input, 'insertText', e.key);
+      } else if (e.key === 'Backspace' && (start > 0 || start !== end)) {
+        input.setRangeText('', start === end ? start - 1 : start, end, 'end');
+        dispatchTextInput(input, 'deleteContentBackward');
+      } else if (e.key === 'Delete' && (start < input.value.length || start !== end)) {
+        input.setRangeText('', start, start === end ? end + 1 : end, 'end');
+        dispatchTextInput(input, 'deleteContentForward');
+      } else if (e.key === 'Enter') {
+        input.form?.requestSubmit();
+      }
+    };
+    const repairCancelledPaste = e => {
+      if (!e.defaultPrevented) return;
+      const input = e.target;
+      if (!isEditableTextInput(input)) return;
+      const text = e.clipboardData?.getData('text');
+      if (!text) return;
+      input.setRangeText(text, input.selectionStart ?? input.value.length, input.selectionEnd ?? input.value.length, 'end');
+      dispatchTextInput(input, 'insertFromPaste', text);
+    };
+    searchUI.addEventListener('keydown', repairCancelledTextInput);
+    searchUI.addEventListener('paste', repairCancelledPaste);
+    shieldedPanelEvents.forEach(type => searchUI.addEventListener(type, shieldPanelEvent));
+
     // ── Utilities ─────────────────────────────────────────────────────────────
     const $ = id => shadow.getElementById(id);
     const escapeHTML = str => str ? str.replace(/[&<>'"]/g, c =>
@@ -579,6 +627,7 @@ function launchSearchTool(cookieMetadata, searchHistory) {
     renderHistoryChips('dom');
     setupFilter('ds-filter', 'ds-filter-count', 'ds-results');
     setupFilter('dom-filter', 'dom-filter-count', 'dom-results');
+    setTimeout(() => $('ds-term')?.focus(), 0);
 
     // ── Storage Search ────────────────────────────────────────────────────────
     function storageSearch(term, mode, matchType) {
@@ -697,6 +746,9 @@ function launchSearchTool(cookieMetadata, searchHistory) {
       currentResults = [];
       resultsTable = null;
       lastRenderedIndex = 0;
+      searchUI.removeEventListener('keydown', repairCancelledTextInput);
+      searchUI.removeEventListener('paste', repairCancelledPaste);
+      shieldedPanelEvents.forEach(type => searchUI.removeEventListener(type, shieldPanelEvent));
       if (window.__deepSearchTimers) {
         window.__deepSearchTimers.forEach(clearTimeout);
         window.__deepSearchTimers = [];
