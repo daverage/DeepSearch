@@ -99,16 +99,16 @@ function launchSearchTool(cookieMetadata, searchHistory) {
       font-size: 14px; text-decoration: none; position: relative;
     }
     .action-icon:hover { background-color: #e7f3ff; color: #0056b3; transform: scale(1.1); }
-    .action-icon[title]:hover::after {
-      content: attr(title); position: absolute; bottom: 100%; left: 50%;
-      transform: translateX(-50%); background: #333; color: white;
+    #ds-floating-tooltip {
+      position: fixed; background: #333; color: white;
       padding: 4px 8px; border-radius: 4px; font-size: 12px;
-      white-space: nowrap; z-index: 2147483647; margin-bottom: 4px;
+      white-space: nowrap; z-index: 2147483647; pointer-events: none;
+      display: none;
     }
-    .action-icon[title]:hover::before {
-      content: ''; position: absolute; bottom: 100%; left: 50%;
+    #ds-floating-tooltip::after {
+      content: ''; position: absolute; top: 100%; left: 50%;
       transform: translateX(-50%); border: 4px solid transparent;
-      border-top-color: #333; z-index: 2147483647;
+      border-top-color: #333;
     }
     .action-btn, .ds-copy, .ds-pathcopy, .ds-explore, .ds-expand, .copy-code {
       color: #007bff; cursor: pointer; margin-right: 6px; padding: 2px 6px;
@@ -232,6 +232,53 @@ function launchSearchTool(cookieMetadata, searchHistory) {
     </div>
     `;
     shadow.appendChild(wrapper);
+
+    // ── Floating tooltip (position:fixed, appended outside any overflow/clip ancestor) ──
+    const floatingTooltip = document.createElement('div');
+    floatingTooltip.id = 'ds-floating-tooltip';
+    shadow.appendChild(floatingTooltip);
+
+    let tooltipTarget = null;
+    const showFloatingTooltip = el => {
+      const text = el.getAttribute('title');
+      if (!text) return;
+      tooltipTarget = el;
+      el.dataset.dsTitle = text;
+      el.removeAttribute('title'); // suppress native tooltip so only the floating one shows
+      floatingTooltip.textContent = text;
+      floatingTooltip.style.display = 'block';
+      positionFloatingTooltip(el);
+    };
+    const positionFloatingTooltip = el => {
+      const rect = el.getBoundingClientRect();
+      const tipRect = floatingTooltip.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - tipRect.width / 2;
+      left = Math.max(4, Math.min(left, window.innerWidth - tipRect.width - 4));
+      let top = rect.top - tipRect.height - 6;
+      if (top < 4) top = rect.bottom + 6; // flip below if no room above
+      floatingTooltip.style.left = `${left}px`;
+      floatingTooltip.style.top = `${top}px`;
+    };
+    const hideFloatingTooltip = () => {
+      if (tooltipTarget && tooltipTarget.dataset.dsTitle) {
+        tooltipTarget.setAttribute('title', tooltipTarget.dataset.dsTitle);
+        delete tooltipTarget.dataset.dsTitle;
+      }
+      tooltipTarget = null;
+      floatingTooltip.style.display = 'none';
+    };
+    shadow.addEventListener('mouseover', e => {
+      const el = e.target.closest('[title]');
+      if (!el || el === tooltipTarget) return;
+      if (tooltipTarget) hideFloatingTooltip();
+      showFloatingTooltip(el);
+    });
+    shadow.addEventListener('mouseout', e => {
+      if (!tooltipTarget) return;
+      if (e.target.closest('[title], [data-ds-title]') === tooltipTarget &&
+          !tooltipTarget.contains(e.relatedTarget)) hideFloatingTooltip();
+    });
+    shadow.addEventListener('scroll', () => { if (tooltipTarget) positionFloatingTooltip(tooltipTarget); }, true);
 
     // ── Drag ──────────────────────────────────────────────────────────────────
     const searchUI = shadow.getElementById('searchUI');
@@ -970,6 +1017,7 @@ function launchSearchTool(cookieMetadata, searchHistory) {
     async function exploreObject(obj, basePath) {
       const loader = $('ds-loader');
       loader.style.display = 'block';
+      cancelSearch = false;
       updateSearchStatus('ds-status', 'Exploring...');
       if (!isExploring) { originalResults = [...currentResults]; isExploring = true; }
       $('ds-context').style.display = 'block';
@@ -985,6 +1033,7 @@ function launchSearchTool(cookieMetadata, searchHistory) {
         });
         initializeResultsTable();
         appendResults(currentResults, true);
+        updateSearchStatus('ds-status', `Found ${currentResults.length} results`);
       } finally { loader.style.display = 'none'; }
     }
 

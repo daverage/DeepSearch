@@ -103,7 +103,7 @@ After any change to `popup.js` or `manifest.json`, click the reload icon on the 
 ### File Structure
 ```
 DeepSearch/
-├── manifest.json        # Extension config (Manifest V3, v1.1.0)
+├── manifest.json        # Extension config (Manifest V3, v1.3.1)
 ├── popup.html           # Minimal launcher popup
 ├── popup.js             # All UI logic (injected into MAIN world via executeScript)
 ├── background.js        # Service worker — persists search history to chrome.storage.local
